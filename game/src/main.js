@@ -1,6 +1,6 @@
 import * as T from '../vendor/three.module.min.js';
 import { beginRound, notify } from './state.js';
-import { advanceShepherd, handleKey, turnLook } from './shepherd.js';
+import { advanceShepherd, handleKey, replayTrail, turnLook } from './shepherd.js';
 import { updateWeave, aimedLoom } from './bridge.js';
 import { advanceHerds } from './herds.js';
 import { populateWorld } from './world.js';
@@ -10,15 +10,12 @@ import { shoulderCamera, uplandSky } from './cameras.js';
 import { trailAtlas } from './map.js';
 import { trailHUD } from './ui.js';
 import { valleySounds } from './audio.js';
-import { revealThermals } from './wind.js';
-import { replayTrail } from './replay.js';
 
 const field=document.getElementById('field'), renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.autoClear=false;
 field.append(renderer.domElement);
 const scene=new T.Scene(),world=populateWorld(scene),updateCrossings=dressCrossings(scene),updateFigures=dressShepherdAndHerds(scene);
 const view=shoulderCamera(),light=uplandSky(scene),map=trailAtlas(renderer,world.terrain,document.getElementById('atlas')),hud=trailHUD(),sound=valleySounds();
-const wind=revealThermals(scene);
 let state=beginRound(),drag=null,confirmRestart=false;
 const dt=1/60, inputClock=new URLSearchParams(location.search).get('clock')==='input';
 
@@ -29,7 +26,7 @@ function tick(){
   advanceShepherd(state,dt);updateWeave(state,dt);advanceHerds(state,dt);view.update(state.hero,dt);
 }
 function render(){
-  world.update(state);updateCrossings(state);updateFigures(state);light(state);wind(state.time);hud(state);sound.update(state);
+  world.update(state);updateCrossings(state);updateFigures(state);light(state);hud(state);sound.update(state);
   renderer.setViewport(0,0,innerWidth,innerHeight);renderer.clear();renderer.render(scene,view.camera);map(state,innerWidth,innerHeight);
 }
 function resize(){renderer.setSize(innerWidth,innerHeight,false);view.camera.aspect=innerWidth/innerHeight;view.camera.updateProjectionMatrix();}
@@ -59,7 +56,7 @@ let still=false;
 if(take){
   try{
     const {inputs,stop}=JSON.parse(atob(take.replace(/-/g,'+').replace(/_/g,'/')));
-    replayTrail(inputs,stop,(code,down)=>handleKey(state,code,down),(x,y)=>turnLook(state,x,y),tick);
+    replayTrail(state,inputs,stop,tick);
     state.soundEvents.length=0;render();still=true;
     const resume=()=>{still=false;};
     window.addEventListener('pointerdown',resume,{once:true});window.addEventListener('keydown',resume,{once:true});

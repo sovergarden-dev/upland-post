@@ -30,6 +30,25 @@ export function turnLook(state, dx, dy) {
   state.hero.pitch = clamp(state.hero.pitch + dy * .002, -.21, .85);
 }
 
+export function replayTrail(state, record, stop, tick) {
+  if (!Number.isInteger(stop) || stop < 1 || stop > 216000) throw new Error('Invalid replay frame');
+  const codes = { j:'Space', f:'KeyF', e:'KeyE', w:'KeyW', r:'ShiftLeft' };
+  let frame = 0;
+  for (const [at, dx, dy, controls] of record) {
+    if (!Number.isInteger(at) || at < frame || !Number.isFinite(dx) || !Number.isFinite(dy)) throw new Error('Invalid input stamp');
+    if (at >= stop) break;
+    while (frame < at) { tick(); frame++; }
+    turnLook(state, dx, dy);
+    for (const control of controls.split(' ').filter(Boolean)) {
+      const code = codes[control.at(-1)];
+      if (!code) throw new Error('Unknown trail control');
+      if (!control.startsWith('-')) handleKey(state,code,true);
+      if (!control.startsWith('+')) handleKey(state,code,false);
+    }
+  }
+  while (frame < stop) { tick(); frame++; }
+}
+
 export function advanceShepherd(state, dt) {
   const h = state.hero, keys = state.keys;
   const along = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown'));
