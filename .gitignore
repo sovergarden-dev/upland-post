@@ -1,0 +1,12 @@
+out/
+node_modules/
+*.log
+*.tar.gz
+*.tgz
+.env*
+.cache/
+transcripts/
+kit/
+prompts/
+previews/
+session-*/

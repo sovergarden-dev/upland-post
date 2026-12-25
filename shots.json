@@ -1,0 +1,49 @@
+{
+  "start": "Fresh round at the Home spindle, facing north, Orchard crossing open. Terrain seed 1703; settlement seed 8112; wind seed 451.",
+  "clock": "60 simulation ticks per second. Each input is [completed ticks, mouse dx, mouse dy, keys]. j taps Space, f taps F, + and - press and release w (W), r (Shift), e (E).",
+  "capture": "Desktop Chrome at 1280 by 800 CSS pixels, device scale factor 1, browser zoom 100 percent, browser JPEG quality 88. Stop before the next input at the named tick. Camera follows the shepherd throughout.",
+  "frames": [
+    {"name":"1-weave.jpg","tick":15745,"trigger":"Bell home, Mill waiting and Orchard on approach. Turn the Home winch west and look across both banks while warp threads advance from the left lip."},
+    {"name":"2-falls.jpg","tick":17740,"trigger":"Follow Orchard along the river road. Jump at the south bend and spread the kite as the herd emerges between the diverted falls."},
+    {"name":"3-home.jpg","tick":20909,"trigger":"Return on foot to the south yard and look north. The last Orchard calf has reached the horn gate and all three lantern lines are lit."}
+  ],
+  "legs": [
+    {"route":"Home to the counterweight","inputs":[
+      [0,162,0,"j"],[8,0,0,"j"],[9,0,0,"+w +r"],[139,1,0,""],[241,0,0,"-w -r j"],
+      [341,230,0,"j"],[349,0,0,"j"],[350,0,0,"+w +r"],[480,1,0,""],[545,-1,0,""],[569,0,0,"-w -r j"],
+      [669,198,0,"j"],[677,0,0,"j"],[678,0,0,"+w +r"],[795,0,0,"-w -r j"],[895,0,0,"f"]]},
+    {"route":"Ride the flags uphill and ring at Bell","inputs":[
+      [1015,-732,0,"j"],[1023,0,0,"j"],[1024,0,0,"+w +r"],[1219,-1,0,""],[1349,1,0,""],[1454,0,0,"-w -r j"],
+      [1554,-98,0,"j"],[1562,0,0,"j"],[1563,0,0,"+w +r"],[1618,1,0,""],[1642,0,0,"-w -r j"],
+      [1742,77,0,"j"],[1750,0,0,"j"],[1751,0,0,"+w +r"],[1881,1,0,""],[1936,2,0,"j"],[1944,0,0,"j"],[1956,0,0,"-w -r j"],
+      [2056,-175,0,"j"],[2064,0,0,"j"],[2065,0,0,"+w +r"],[2195,-1,0,"j"],[2203,0,0,"j"],[2269,-1047,0,""],[2318,0,0,"-w -r j"],[2418,0,0,"f"]]},
+    {"route":"Bell to Orchard, then open the southern crossing","inputs":[
+      [2419,4,0,"j"],[2427,0,0,"j"],[2428,0,0,"+w +r"],[2603,0,0,"-w -r j"],[2703,438,5,""],[2704,0,0,"+e"],[2876,0,0,"-e"],
+      [5486,-266,0,"j"],[5494,0,0,"j"],[5495,0,0,"+w +r"],[5690,-1,0,""],[5721,0,0,"-w -r j"],
+      [5821,214,0,"j"],[5829,0,0,"j"],[5830,0,0,"+w +r"],[6220,-2,0,""],[6237,0,0,"-w -r j"],
+      [6337,87,0,"j"],[6345,0,0,"j"],[6346,0,0,"+w +r"],[6403,1,0,""],[6427,0,0,"-w -r j"],[6527,-63,0,""],[6528,0,0,"+e"],[6700,0,0,"-e"]]},
+    {"route":"Call Mill after Bell reaches the courtyard","inputs":[
+      [11740,91,0,"j"],[11748,0,0,"j"],[11749,0,0,"+w +r"],[11944,1,0,""],[11958,0,0,"-w -r j"],
+      [12058,655,0,"j"],[12066,0,0,"j"],[12067,0,0,"+w +r"],[12197,-1,0,""],[12262,0,0,"-w -r j"],
+      [12362,15,0,"j"],[12370,0,0,"j"],[12371,0,0,"+w +r"],[12436,-1,0,""],[12501,1,0,""],[12566,-1,0,""],[12631,2,0,""],[12636,0,0,"-w -r j"],[12736,0,0,"f"]]},
+    {"route":"Cross to the orchard pen","inputs":[
+      [12737,1046,0,"j"],[12745,0,0,"j"],[12746,0,0,"+w +r"],[12876,-1,0,""],[13006,3,0,""],[13015,0,0,"-w -r j"],
+      [13115,20,0,"j"],[13116,0,0,"+w +r"],[13311,-2,0,""],[13321,0,0,"-w -r j"],
+      [13421,-697,0,"j"],[13429,0,0,"j"],[13430,0,0,"+w +r"],[13495,1,0,""],[13560,-1,0,""],[13625,1,0,""],[13666,0,0,"-w -r j"],
+      [13766,39,0,"j"],[13774,0,0,"j"],[13775,0,0,"+w +r"],[13905,1,0,""],[13970,-1,0,""],[14025,0,0,"-w -r j"],[14125,0,0,"f"]]},
+    {"route":"Divert Orchard at the Home winch","inputs":[
+      [14126,1047,0,"j"],[14134,0,0,"j"],[14135,0,0,"+w +r"],[14389,0,0,"-w -r j"],
+      [14489,-35,0,"j"],[14497,0,0,"j"],[14498,0,0,"+w +r"],[14628,1,0,""],[14731,0,0,"-w -r j"],
+      [14831,759,-5,""],[15654,0,0,"+e"],[15684,0,0,"-e"],[15710,60,20,""],[15722,87,-30,""],[15734,-38,2,""]]},
+    {"route":"Follow Orchard to the raised steps","inputs":[
+      [15745,179,0,"j"],[15753,0,0,"j"],[15754,0,0,"+w +r"],[15949,-1,0,""],[15991,0,0,"-w -r j"],
+      [16091,230,0,"j"],[16099,0,0,"j"],[16100,0,0,"+w +r"],[16165,1,0,""],[16295,-1,0,""],[16314,0,0,"-w -r j"],
+      [16414,206,0,"j"],[16422,0,0,"j"],[16423,0,0,"+w +r"],[16540,0,0,"-w -r j"],
+      [16640,424,0,"j"],[16648,0,0,"j"],[16649,0,0,"+w +r"],[16779,2,0,""],[16800,0,0,"-w -r j"],
+      [17680,-822,158,"j"],[17688,0,0,"j"]]},
+    {"route":"Land at Home and watch the last calf through","inputs":[
+      [17740,-917,0,"+w +r"],[17805,-14,0,""],[17870,-13,0,""],[17901,0,0,"-w -r"],
+      [18001,78,0,"j"],[18009,0,0,"j"],[18010,0,0,"+w +r"],[18075,1,0,""],[18140,0,0,"j"],[18148,0,0,"j"],[18214,-1,0,""],[18318,0,0,"-w -r j"],
+      [18418,-210,0,"+w +r"],[18558,0,0,"-w -r"],[18658,899,-260,""]]}
+  ]
+}

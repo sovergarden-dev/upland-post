@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#213b40">
+  <title>KITEWAY · Move 1 Bridge to Bring 3 Yak Herds Home</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="field" tabindex="0" aria-label="Kiteway valley"></main>
+  <aside class="mission"><span class="crest" aria-hidden="true">◇</span><div><small>Bring the herds home</small><strong id="count">0/3 home</strong><span id="time"></span></div></aside>
+  <div id="atlas" aria-label="Valley map"><div class="map-labels"></div><span class="north">N ↑</span><button id="mapToggle" title="Open or close the trail map">M</button></div>
+  <aside id="atlasDetails" hidden><strong>Valley trails</strong><div id="herdList"></div><p id="pinInfo">Click the map to pin a destination.</p></aside>
+  <aside id="action" aria-live="polite"><strong id="actionTitle"></strong><span id="effect"></span><i id="hold"></i></aside>
+  <div class="toolbar"><button id="guide" title="Trail controls">? <span>Controls</span></button><button id="mute" aria-label="Mute sound">Sound on</button></div>
+  <section id="pause" hidden><h1>Trail controls</h1><dl><dt>W A S D · Shift</dt><dd>Walk · run</dd><dt>Mouse · ← →</dt><dd>Look around</dd><dt>Space</dt><dd>Jump, then open or fold your kite</dd><dt>F</dt><dd>Ring for a herd or pull the counterweight</dd><dt>Hold E</dt><dd>Move the bridge at a loom</dd><dt>M · click</dt><dd>Map · pin a destination</dd><dt>Esc</dt><dd>Pause or return</dd></dl><button id="resume">Return to valley</button><button id="restart">Start a new run</button></section>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
